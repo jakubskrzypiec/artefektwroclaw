@@ -76,6 +76,7 @@ button:disabled{cursor:wait;opacity:.65}
 .article-notebook{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:repeating-linear-gradient(#f4f0e6 0 23px,#d6d5cf 23px 24px);padding:18px 25px;border-left:5px dotted #9ba5a8;transform:rotate(-3deg);margin-bottom:24px}
 .article-content{max-width:790px}
 .article-page .article-content h2{font-size:clamp(20px,1.7vw,23px)!important;font-weight:500;line-height:1.35;letter-spacing:-.02em;margin:36px 0 16px}
+.sub-offer #konsultacja .offer-item-media img{aspect-ratio:2 / 3;height:auto;object-fit:contain;object-position:center top;transform-origin:center top}
 .article-content p{font-size:17px;line-height:1.85;margin:0 0 22px;color:#334c59}
 .article-content figure{margin:34px 0}
 .article-content figure img{width:100%;height:auto;max-height:850px;object-fit:contain;background:#eeede8}
