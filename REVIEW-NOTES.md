@@ -39,3 +39,14 @@ Gałąź `poprawki/showroom-pdf` zawiera zmiany z 48-stronicowej notatki oraz ma
 - Tytuł Martyny: mgr inż. architekt.
 - Usunięte trzy zdjęcia pod opisem showroomu na stronie O nas.
 - Mapa Google widoczna od razu w obu sekcjach kontaktu, bez przycisku ładowania.
+
+## Korekty z 30 listopada 2026
+
+- Środkowy slajd: łazienka z wanną i zielonym akcentem (`bath-091`). Pozostałe dwa slajdy bez zmian.
+- Sypialnia w wyróżnionych projektach: `bed-026`; dotychczasowe ujęcie nadal dostępne na końcu kategorii.
+- Realizacje: 19 różnych ujęć oraz tylko trzy zdjęcia apartamentu (kuchnia 01, sypialnia 10, łazienka 14); portrety 18–20 usunięte z galerii. Zdjęcie 20 wykorzystane w sekcji Podejście jako znalezione w paczce wspólne ujęcie z balkonu.
+- Wszystkie: zdjęcia przeplatane pomiędzy kategoriami; Realizacje także wymieszane.
+- Konsultacje: wspólne zdjęcie w showroomie (`about-003`), nowa nazwa, opis i lista. Pozostałe opisy i listy oferty według najnowszych uwag.
+- Partnerzy showroomu: imiona i nazwy firm, bez nazwisk.
+- Śródtytuły artykułów zmniejszone do 20–23 px; główne tytuły bez zmian.
+- Rozbudowa formularza wstrzymana. Obecna obsługa pozostaje do otrzymania docelowego URL przekierowania.

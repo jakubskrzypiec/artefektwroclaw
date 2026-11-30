@@ -264,9 +264,14 @@
       galleryHost.children[firstNewIndex]?.focus({ preventScroll: true });
     });
     const renderGallery = filter => {
-      visibleFrames = galleries
+      const selectedGalleries = galleries
         .filter(gallery => filter === 'all' || gallery.id === filter)
-        .flatMap(gallery => gallery.images.map(frame => ({ ...frame, title: gallery.title })));
+        .map(gallery => gallery.images.map(frame => ({ ...frame, title: gallery.title })));
+      // Mix room categories on “Wszystkie” so the first screen shows varied work.
+      visibleFrames = filter === 'all'
+        ? Array.from({ length: Math.max(0, ...selectedGalleries.map(frames => frames.length)) }, (_, position) =>
+            selectedGalleries.flatMap(frames => frames[position] ? [frames[position]] : [])).flat()
+        : selectedGalleries.flat();
       for (const button of filters) {
         const active = button.dataset.filter === filter;
         button.classList.toggle('is-active', active);

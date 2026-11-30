@@ -2,163 +2,95 @@ window.ARTEFEKT_GALLERIES = [
   {
     "id": "realizacje",
     "title": "Realizacje",
-    "cover": "media/realizacje/meduza-01.webp",
+    "cover": "media/realizacje/inne-01.webp",
     "images": [
-      {
-        "src": "media/realizacje/meduza-01.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 1"
-      },
-      {
-        "src": "media/realizacje/meduza-02.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 2"
-      },
-      {
-        "src": "media/realizacje/meduza-03.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 3"
-      },
-      {
-        "src": "media/realizacje/meduza-04.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 4"
-      },
-      {
-        "src": "media/realizacje/meduza-05.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 5"
-      },
-      {
-        "src": "media/realizacje/meduza-06.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 6"
-      },
-      {
-        "src": "media/realizacje/meduza-07.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 7"
-      },
-      {
-        "src": "media/realizacje/meduza-08.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 8"
-      },
-      {
-        "src": "media/realizacje/meduza-09.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 9"
-      },
-      {
-        "src": "media/realizacje/meduza-10.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 10"
-      },
-      {
-        "src": "media/realizacje/meduza-11.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 11"
-      },
-      {
-        "src": "media/realizacje/meduza-12.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 12"
-      },
-      {
-        "src": "media/realizacje/meduza-13.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 13"
-      },
-      {
-        "src": "media/realizacje/meduza-14.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 14"
-      },
-      {
-        "src": "media/realizacje/meduza-15.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 15"
-      },
-      {
-        "src": "media/realizacje/meduza-16.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 16"
-      },
-      {
-        "src": "media/realizacje/meduza-17.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 17"
-      },
-      {
-        "src": "media/realizacje/meduza-18.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 18"
-      },
-      {
-        "src": "media/realizacje/meduza-19.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 19"
-      },
-      {
-        "src": "media/realizacje/meduza-20.webp",
-        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 20"
-      },
       {
         "src": "media/realizacje/inne-01.webp",
         "alt": "Realizacje — salon, zdjęcie 1"
-      },
-      {
-        "src": "media/realizacje/inne-02.webp",
-        "alt": "Realizacje — salon, zdjęcie 2"
-      },
-      {
-        "src": "media/realizacje/inne-03.webp",
-        "alt": "Realizacje — salon, zdjęcie 3"
-      },
-      {
-        "src": "media/realizacje/inne-04.webp",
-        "alt": "Realizacje — salon, zdjęcie 4"
-      },
-      {
-        "src": "media/realizacje/inne-05.webp",
-        "alt": "Realizacje — salon, zdjęcie 5"
       },
       {
         "src": "media/realizacje/inne-06.webp",
         "alt": "Realizacje — kuchnia, zdjęcie 6"
       },
       {
-        "src": "media/realizacje/inne-07.webp",
-        "alt": "Realizacje — kuchnia, zdjęcie 7"
-      },
-      {
-        "src": "media/realizacje/inne-08.webp",
-        "alt": "Realizacje — kuchnia, zdjęcie 8"
-      },
-      {
-        "src": "media/realizacje/inne-09.webp",
-        "alt": "Realizacje — kuchnia, zdjęcie 9"
-      },
-      {
         "src": "media/realizacje/inne-10.webp",
         "alt": "Realizacje — sypialnia, zdjęcie 10"
-      },
-      {
-        "src": "media/realizacje/inne-11.webp",
-        "alt": "Realizacje — sypialnia, zdjęcie 11"
-      },
-      {
-        "src": "media/realizacje/inne-12.webp",
-        "alt": "Realizacje — sypialnia, zdjęcie 12"
       },
       {
         "src": "media/realizacje/inne-13.webp",
         "alt": "Realizacje — lazienka, zdjęcie 13"
       },
       {
-        "src": "media/realizacje/inne-14.webp",
-        "alt": "Realizacje — lazienka, zdjęcie 14"
-      },
-      {
-        "src": "media/realizacje/inne-15.webp",
-        "alt": "Realizacje — lazienka, zdjęcie 15"
-      },
-      {
-        "src": "media/realizacje/inne-16.webp",
-        "alt": "Realizacje — lazienka, zdjęcie 16"
+        "src": "media/realizacje/meduza-01.webp",
+        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 1"
       },
       {
         "src": "media/realizacje/inne-17.webp",
         "alt": "Realizacje — pokoj dziecka, zdjęcie 17"
       },
       {
+        "src": "media/realizacje/inne-02.webp",
+        "alt": "Realizacje — salon, zdjęcie 2"
+      },
+      {
+        "src": "media/realizacje/inne-07.webp",
+        "alt": "Realizacje — kuchnia, zdjęcie 7"
+      },
+      {
+        "src": "media/realizacje/inne-11.webp",
+        "alt": "Realizacje — sypialnia, zdjęcie 11"
+      },
+      {
+        "src": "media/realizacje/inne-14.webp",
+        "alt": "Realizacje — lazienka, zdjęcie 14"
+      },
+      {
         "src": "media/realizacje/inne-18.webp",
         "alt": "Realizacje — przedpokoj, zdjęcie 18"
       },
       {
+        "src": "media/realizacje/meduza-10.webp",
+        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 10"
+      },
+      {
+        "src": "media/realizacje/inne-03.webp",
+        "alt": "Realizacje — salon, zdjęcie 3"
+      },
+      {
+        "src": "media/realizacje/inne-08.webp",
+        "alt": "Realizacje — kuchnia, zdjęcie 8"
+      },
+      {
+        "src": "media/realizacje/inne-12.webp",
+        "alt": "Realizacje — sypialnia, zdjęcie 12"
+      },
+      {
+        "src": "media/realizacje/inne-15.webp",
+        "alt": "Realizacje — lazienka, zdjęcie 15"
+      },
+      {
         "src": "media/realizacje/inne-19.webp",
         "alt": "Realizacje — inne pralnia, zdjęcie 19"
+      },
+      {
+        "src": "media/realizacje/inne-04.webp",
+        "alt": "Realizacje — salon, zdjęcie 4"
+      },
+      {
+        "src": "media/realizacje/meduza-14.webp",
+        "alt": "Realizacje — Różowe mieszkanie z meduzą, zdjęcie 14"
+      },
+      {
+        "src": "media/realizacje/inne-09.webp",
+        "alt": "Realizacje — kuchnia, zdjęcie 9"
+      },
+      {
+        "src": "media/realizacje/inne-16.webp",
+        "alt": "Realizacje — lazienka, zdjęcie 16"
+      },
+      {
+        "src": "media/realizacje/inne-05.webp",
+        "alt": "Realizacje — salon, zdjęcie 5"
       }
     ]
   },
@@ -423,10 +355,10 @@ window.ARTEFEKT_GALLERIES = [
   {
     "id": "sypialnie",
     "title": "Sypialnia",
-    "cover": "media/portfolio/mini/bed-027.webp",
+    "cover": "media/portfolio/mini/bed-026.webp",
     "images": [
       {
-        "src": "media/portfolio/bed-027.webp",
+        "src": "media/portfolio/bed-026.webp",
         "alt": "Sypialnia — wizualizacja Artefekt"
       },
       {
@@ -482,10 +414,6 @@ window.ARTEFEKT_GALLERIES = [
         "alt": "Sypialnia — wizualizacja Artefekt"
       },
       {
-        "src": "media/portfolio/bed-026.webp",
-        "alt": "Sypialnia — wizualizacja Artefekt"
-      },
-      {
         "src": "media/portfolio/bed-028.webp",
         "alt": "Sypialnia — wizualizacja Artefekt"
       },
@@ -511,6 +439,10 @@ window.ARTEFEKT_GALLERIES = [
       },
       {
         "src": "media/portfolio/bed-034.webp",
+        "alt": "Sypialnia — wizualizacja Artefekt"
+      },
+      {
+        "src": "media/portfolio/bed-027.webp",
         "alt": "Sypialnia — wizualizacja Artefekt"
       }
     ]
