@@ -38,5 +38,18 @@ for filename, replacement in regions.items():
     source, count = re.subn(r'<!-- FAQ:START -->.*?<!-- FAQ:END -->', lambda _: replacement, source, flags=re.S)
     if count != 1:
         raise ValueError(f'Expected exactly one FAQ region in {filename}, got {count}')
+    # Keep the machine-readable FAQ consistent with the visible answers.
+    def update_schema(match):
+        graph = json.loads(match.group(1))
+        nodes = graph.get('@graph', [graph])
+        for node in nodes:
+            if node.get('@type') == 'FAQPage':
+                node['mainEntity'] = [
+                    {'@type': 'Question', 'name': item['question'],
+                     'acceptedAnswer': {'@type': 'Answer', 'text': item['answer']}}
+                    for item in items
+                ]
+        return '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(',', ':')) + '</script>'
+    source = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, source, flags=re.S)
     path.write_text(source, encoding='utf-8')
 print(f'Synchronized {len(items)} FAQ entries in both pages.')

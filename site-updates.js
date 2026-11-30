@@ -7,10 +7,10 @@
     if (!form.reportValidity() || form.dataset.sending === 'true') return;
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
     const data = new FormData(form);
     if (data.get('_honey')) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
     data.set('_subject', `Zapytanie ze strony Artefekt — ${data.get('name')}`);
     form.dataset.sending = 'true';
     form.setAttribute('aria-busy', 'true');

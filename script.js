@@ -33,6 +33,13 @@
   }
 
   if (menuToggle && nav) {
+    const mobileMenu = window.matchMedia('(max-width: 1100px)');
+    const background = [...document.querySelectorAll('main, .site-footer')];
+    const syncMenuAccess = () => {
+      const open = mobileMenu.matches && nav.classList.contains('is-open');
+      nav.inert = mobileMenu.matches && !open;
+      background.forEach(el => { el.inert = open; });
+    };
     const closeMenu = () => {
       nav.classList.remove('is-open');
       menuToggle.classList.remove('is-open');
@@ -40,6 +47,7 @@
       body.classList.remove('menu-open');
       menuToggle.setAttribute('aria-label', 'Otwórz menu');
       window.dispatchEvent(new Event('artefekt:menu-change'));
+      syncMenuAccess();
     };
 
     menuToggle.addEventListener('click', () => {
@@ -49,6 +57,7 @@
       body.classList.toggle('menu-open', open);
       menuToggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
       window.dispatchEvent(new Event('artefekt:menu-change'));
+      syncMenuAccess();
       if (open) nav.querySelector('a')?.focus();
     });
 
@@ -56,7 +65,7 @@
       if (!nav.classList.contains('is-open')) return;
       if (event.key === 'Escape') { closeMenu(); menuToggle.focus(); }
       if (event.key === 'Tab') {
-        const controls = [menuToggle, ...nav.querySelectorAll('a')];
+        const controls = [...nav.querySelectorAll('a'), menuToggle];
         const first = controls[0], last = controls.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -64,9 +73,11 @@
     });
     window.addEventListener('resize', () => {
       if (window.matchMedia('(min-width: 1101px)').matches) closeMenu();
+      syncMenuAccess();
     });
 
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    syncMenuAccess();
   }
 
   /* Jednolity reveal: mały dystans, jedno tempo, maks. 3 krótkie opóźnienia. */
@@ -205,6 +216,8 @@
     let visibleFrames = [];
     let trigger;
     let index;
+    lightbox.inert = true;
+    const background = [...document.querySelectorAll('main, .site-header, .site-footer')];
 
     const show = step => {
       const count = visibleFrames.length;
@@ -223,6 +236,8 @@
       show(0);
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
+      lightbox.inert = false;
+      background.forEach(el => { el.inert = true; });
       body.style.overflow = 'hidden';
       close.focus();
     };
@@ -238,19 +253,28 @@
       const end = Math.min(start + pageSize, visibleFrames.length);
       galleryHost.append(...visibleFrames.slice(start, end).map((frame, offset) => {
         const position = start + offset;
-        const card = document.createElement('button');
-        card.type = 'button';
+        const card = document.createElement('a');
+        card.href = frame.src;
         card.className = 'gallery-card';
         card.setAttribute('aria-label', `Otwórz zdjęcie ${position + 1}: ${frame.title}`);
         const image = document.createElement('img');
-        image.src = frame.src;
+        image.src = frame.thumbnail || frame.src;
+        if (frame.srcset) {
+          image.srcset = frame.srcset;
+          image.sizes = '(max-width: 700px) calc(100vw - 32px), (max-width: 1100px) calc((100vw - 62px) / 2), calc((100vw - 96px) / 3)';
+        }
+        if (frame.width && frame.height) { image.width = frame.width; image.height = frame.height; }
         image.alt = frame.alt;
         image.loading = 'lazy';
         image.decoding = 'async';
         const label = document.createElement('span');
         label.textContent = `${String(position + 1).padStart(2, '0')} · ${frame.title}`;
         card.append(image, label);
-        card.addEventListener('click', () => openGallery(position, card));
+        card.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          openGallery(position, card);
+        });
         return card;
       }));
       renderedCount = end;
@@ -299,6 +323,8 @@
     const closeGallery = () => {
       lightbox.classList.remove('is-open');
       lightbox.setAttribute('aria-hidden', 'true');
+      lightbox.inert = true;
+      background.forEach(el => { el.inert = false; });
       body.style.overflow = '';
       trigger.focus();
     };
@@ -323,17 +349,6 @@
     });
   }
 
-  const quotes = [...document.querySelectorAll('.quote')];
-  if (quotes.length) {
-    let quoteIndex = 0;
-    const showQuote = index => {
-      quoteIndex = (index + quotes.length) % quotes.length;
-      quotes.forEach((quote, itemIndex) => quote.classList.toggle('is-active', itemIndex === quoteIndex));
-    };
-    document.querySelector('[data-quote-prev]')?.addEventListener('click', () => showQuote(quoteIndex - 1));
-    document.querySelector('[data-quote-next]')?.addEventListener('click', () => showQuote(quoteIndex + 1));
-  }
-
   document.querySelectorAll('.accordion-item').forEach(item => {
     const button = item.querySelector('button');
     const panel = item.querySelector('.accordion-panel');
@@ -351,26 +366,5 @@
       });
     });
   });
-
-  const socialFloat = document.querySelector('[data-social-float]');
-  const socialFloatClose = document.querySelector('[data-social-float-close]');
-  if (socialFloat) {
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem('artefekt-social-float-dismissed') === '1'; } catch (e) {}
-
-    if (!dismissed) {
-      window.setTimeout(() => {
-        if (window.matchMedia('(max-width: 640px)').matches) return;
-        socialFloat.classList.add('is-visible');
-        socialFloat.setAttribute('aria-hidden', 'false');
-      }, 1800);
-    }
-
-    socialFloatClose?.addEventListener('click', () => {
-      socialFloat.classList.remove('is-visible');
-      socialFloat.setAttribute('aria-hidden', 'true');
-      try { sessionStorage.setItem('artefekt-social-float-dismissed', '1'); } catch (e) {}
-    });
-  }
 
 })();

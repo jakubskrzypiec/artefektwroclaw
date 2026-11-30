@@ -1,4 +1,9 @@
 /* Client review, November 2026. Shared overrides loaded after page-specific styles. */
+.skip-link{position:fixed;left:18px;top:12px;z-index:300;padding:14px 20px;background:#fff;color:var(--navy);transform:translateY(-160%);font-size:16px;border:2px solid var(--navy)}
+.skip-link:focus{transform:none}
+.footer-social-icons>[aria-label]{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;margin:0!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:50%!important;background:rgba(255,255,255,.04)!important;box-shadow:none!important;filter:none!important;opacity:1!important;color:#fff!important;transform:none!important}
+.footer-social-icons>[aria-label] svg{display:block!important;width:16px!important;height:16px!important;overflow:visible!important;filter:none!important;opacity:1!important}
+@media(max-width:760px){.home-contact-form input,.home-contact-form select,.home-contact-form textarea,.sub-contact-form input,.sub-contact-form select,.sub-contact-form textarea{font-size:16px}}
 [hidden]{display:none!important}
 .site-header,.site-header.on-hero,.site-header.subpage-header{height:124px}
 .site-header .header-inner{width:88.6%;gap:28px}
@@ -200,3 +205,6 @@ button:disabled{cursor:wait;opacity:.65}
   .sub-projects .sub-statement figure{position:relative;min-height:0}
   .sub-projects .sub-statement figure img{position:absolute;inset:0;min-height:0;object-position:center 35%}
 }
+
+/* Keep form controls readable without automatic zoom on mobile Safari. */
+@media(max-width:760px){body.sub-contact .contact-brief-form input,body.sub-contact .contact-brief-form select,body.sub-contact .contact-brief-form textarea{font-size:16px}}

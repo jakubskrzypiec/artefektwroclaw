@@ -22,9 +22,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check JavaScript and contact form behavior
+        run: |
+          for file in *.js; do node --check "$file"; done
+          node --test tests/contact.test.cjs
+      - name: Build and validate public site
+        run: |
+          python3 scripts/build-site.py
+          python3 scripts/check-site.py --directory dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

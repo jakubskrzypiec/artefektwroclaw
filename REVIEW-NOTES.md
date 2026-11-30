@@ -21,10 +21,10 @@ Gałąź `poprawki/showroom-pdf` zawiera zmiany z 48-stronicowej notatki oraz ma
 ## Utrzymanie i podgląd
 
 - FAQ edytuj w `content/faq.json`, następnie uruchom `python scripts/sync-faq.py`. Obie strony mają również statyczną wersję FAQ, widoczną bez JavaScriptu.
-- Kolejność kart bloga i metadane: `blog-data.js`.
-- Galerie: `projects-data.js`; pierwsza kategoria zawiera 39 realizacji, pozostałe to wizualizacje.
+- Karty bloga są statyczne w `artykuly.html`. Metadane źródłowe: `blog-data.js`; przy dodawaniu wpisu aktualizuj kartę, dane JSON-LD i sitemapę.
+- Galerie: `projects-data.js`; pierwsza kategoria zawiera 22 realizacje, pozostałe to wizualizacje.
 - Podgląd lokalny: `python -m http.server 8765`, następnie `http://127.0.0.1:8765/`.
-- Publikacja GitHub Pages nadal działa wyłącznie dla `main`. Sam push tej gałęzi nie zmienia publicznej strony.
+- Publikacja GitHub Pages nadal działa wyłącznie dla `main`. Push na `main` uruchamia testy, budowanie `dist/` i publikację.
 
 ## Weryfikacja
 
@@ -50,3 +50,30 @@ Gałąź `poprawki/showroom-pdf` zawiera zmiany z 48-stronicowej notatki oraz ma
 - Partnerzy showroomu: imiona i nazwy firm, bez nazwisk.
 - Śródtytuły artykułów zmniejszone do 20–23 px; główne tytuły bez zmian.
 - Rozbudowa formularza wstrzymana. Obecna obsługa pozostaje do otrzymania docelowego URL przekierowania.
+
+
+## Przygotowanie do publikacji — 30 listopada 2026
+
+- Zachowano wygląd i układ, w tym zatwierdzony kadr konsultacji. Sprawdzono 15 podstron przy 320, 390 i 1440 px; bez poziomego przewijania. To emulacja rozmiaru ekranu w przeglądarce, nie test fizycznego iPhone/Androida.
+- Galerie mają responsywne miniatury 400/800 px; pełne zdjęcia pozostają w powiększeniu. Warianty 800 px zajmują łącznie ok. 56% mniej niż oryginały. Statyczne obrazy mają rozmiary, `decoding` oraz warianty odpowiednie do ekranu.
+- Montserrat z polskimi znakami jest hostowany lokalnie; licencja w `media/fonts/OFL.txt`. Logo zachowuje przezroczystość PNG i przełączanie jasnego/ciemnego wariantu.
+- Poprawiono kolejność fokusu menu, nieaktywność tła przy modalach, odnośnik pomijania nawigacji, opisy bieżącej strony i czytelność pól formularza na telefonie.
+- Blog i galeria mają statyczne treści; portfolio bez JS udostępnia komplet 199 zdjęć. Usunięto nieużywany kod starego bloga, ukrytego popupu i zbędne style.
+- Unikalne tytuły/opisy, canonical, Open Graph, Twitter, JSON-LD firmy, usług, FAQ i artykułów, sitemap.xml, robots.txt, llms.txt oraz strona 404. Kanoniczny adres docelowy pozostaje `https://artefekt.pl` — GitHub Pages jest podglądem.
+- OAI-SearchBot dopuszczony w robots.txt. llms.txt to pomocniczy opis; żadne z tych ustawień nie gwarantuje obecności ani pozycji w odpowiedziach AI.
+- Publikacja obejmuje tylko `dist/`, bez notatek, testów i źródeł redakcyjnych. Build odświeża wersje CSS/JS według zawartości, co zapobiega widzeniu starego kodu po aktualizacji.
+
+### Lokalna kontrola i publikacja
+
+1. `node --test tests/contact.test.cjs` oraz `node --check` dla skryptów.
+2. `python scripts/build-site.py`
+3. `python scripts/check-site.py --directory dist`
+4. `python -m http.server 8765 --directory dist` — podgląd gotowej paczki.
+5. Push na `main` uruchamia te same kontrole i GitHub Pages.
+
+### Do potwierdzenia przy uruchomieniu docelowej domeny
+
+- Dostęp do hostingu/domeny i publikacja zawartości `dist/` na `artefekt.pl`; potem zgłoszenie sitemap.xml w Search Console i Bing Webmaster Tools. Nie zmieniano DNS ani aktualnego hostingu.
+- Odbiór i aktywacja FormSubmit przez właściciela `studio@artefekt.pl`. Siedem testów sprawdza zachowanie formularza z atrapą API; nie potwierdzają dostarczenia realnego e-maila. Nie wysyłano testowych wiadomości do klientek.
+- Podany przez klientki NIP Alicji `889 228 95 50` ma niezgodną sumę kontrolną. W polityce pozostawiono dokładnie przekazane dane; nie dopisywano ich do schema ani innych sekcji. Potrzebne potwierdzenie poprawnego numeru.
+- Docelowy link zastępujący formularz nadal nie został dostarczony; bieżący formularz zachowano zgodnie z ustaleniami.
