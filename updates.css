@@ -77,6 +77,18 @@ button:disabled{cursor:wait;opacity:.65}
 .article-content{max-width:790px}
 .article-page .article-content h2{font-size:clamp(20px,1.7vw,23px)!important;font-weight:500;line-height:1.35;letter-spacing:-.02em;margin:36px 0 16px}
 .sub-offer #konsultacja .offer-item-media img{object-position:center 15%;transform-origin:center top}
+@media(min-width:861px){
+  .sub-offer #konsultacja{row-gap:0;align-items:stretch;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+  .sub-offer #konsultacja .offer-item-copy{display:contents}
+  .sub-offer #konsultacja .offer-item-copy>*{grid-column:1}
+  .sub-offer #konsultacja .offer-eyebrow{grid-row:1}
+  .sub-offer #konsultacja h3{grid-row:2}
+  .sub-offer #konsultacja .offer-wide-body{grid-row:3}
+  .sub-offer #konsultacja .offer-includes{grid-row:4}
+  .sub-offer #konsultacja .offer-item-foot{grid-row:5}
+  .sub-offer #konsultacja .offer-item-media{grid-column:2;grid-row:2 / 6;min-height:0;align-self:stretch}
+  .sub-offer #konsultacja .offer-item-media img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover}
+}
 .article-content p{font-size:17px;line-height:1.85;margin:0 0 22px;color:#334c59}
 .article-content figure{margin:34px 0}
 .article-content figure img{width:100%;height:auto;max-height:850px;object-fit:contain;background:#eeede8}
