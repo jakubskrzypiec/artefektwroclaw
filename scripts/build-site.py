@@ -25,7 +25,7 @@ class Assets(HTMLParser):
         self.refs.extend(item.strip().split()[0] for item in attrs.get('srcset', '').split(',') if item.strip())
 
 pending = [p.relative_to(root) for p in root.glob('*.html')]
-pending += [Path(name) for name in ['robots.txt', 'sitemap.xml', 'llms.txt', 'og.jpg', 'media/fonts/OFL.txt']]
+pending += [Path(name) for name in ['.htaccess', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.jpg', 'media/fonts/OFL.txt']]
 copied = set()
 while pending:
     relative = pending.pop()

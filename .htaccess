@@ -1,0 +1,18 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.artefekt\.pl$ [NC]
+RewriteRule ^ https://artefekt.pl%{REQUEST_URI} [R=301,L]
+
+# Preserve links indexed for the previous WordPress site.
+RewriteRule ^14861-tatoo-news/?$ /artykuly.html [R=301,L]
+RewriteRule ^14861-tatoo-portfolio/?$ /projekty.html [R=301,L]
+RewriteRule ^14861-tatoo-about-us/?$ /o-nas.html [R=301,L]
+RewriteRule ^14861-tatoo-contact/?$ /kontakt.html [R=301,L]
+RewriteRule ^14861-tatoo-(services|service-details)/?$ /oferta.html [R=301,L]
+RewriteRule ^wp-sitemap\.xml$ /sitemap.xml [R=301,L]
+</IfModule>

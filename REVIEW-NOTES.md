@@ -77,3 +77,13 @@ Gałąź `poprawki/showroom-pdf` zawiera zmiany z 48-stronicowej notatki oraz ma
 - Odbiór i aktywacja FormSubmit przez właściciela `studio@artefekt.pl`. Siedem testów sprawdza zachowanie formularza z atrapą API; nie potwierdzają dostarczenia realnego e-maila. Nie wysyłano testowych wiadomości do klientek.
 - Podany przez klientki NIP Alicji `889 228 95 50` ma niezgodną sumę kontrolną. W polityce pozostawiono dokładnie przekazane dane; nie dopisywano ich do schema ani innych sekcji. Potrzebne potwierdzenie poprawnego numeru.
 - Docelowy link zastępujący formularz nadal nie został dostarczony; bieżący formularz zachowano zgodnie z ustaleniami.
+
+## Publikacja na artefekt.pl — 11 grudnia 2026
+
+- Nowa witryna opublikowana na istniejącym hostingu Netart. Domena wskazuje teraz `/websites/artefekt-2026-12-11`; poprzedni katalog `/websites/wp_1` oraz baza WordPressa pozostały nienaruszone. Powrót: w CloudHosting Panel → Domeny → artefekt.pl zmienić wyłącznie katalog docelowy na `/websites/wp_1`.
+- Kopia plików starej witryny: `outputs/backup-2026-12-11/artefekt-stara-strona-pliki.zip` poza repozytorium. 13 053 pliki, archiwum 129 433 625 B, SHA-256 `4dbbe52e2e8687cf1660b8eb9332db48693db2f655eea683d38de20d2f42f92b`. Zgodność SHA i CRC wszystkich wpisów sprawdzona. To archiwum plików, bez osobnego eksportu bazy danych; baza pozostaje na serwerze bez zmian.
+- Kopia utworzona jednorazowym skryptem o stałych ścieżkach; skrypt usunął się po wykonaniu, potwierdzono HTTP 404. Archiwum serwerowe jest poza katalogiem udostępnianym przez WWW.
+- Dodano `.htaccess`: HTTPS, domena bez www, własne 404 i przekierowania dawnych adresów WordPressa do właściwych nowych podstron. Build dołącza ten plik do paczki hostingowej; GitHub Pages go nie interpretuje.
+- Polityka wskazuje Netart jako hosting domeny, a GitHub Pages jako osobny podgląd.
+- Sprawdzono zgodność 764 publicznych plików przez HTTPS na docelowej domenie (SHA-256, z normalizacją końców linii tekstu), bez braków i różnic. Potwierdzono przekierowania HTTP/www/starych podstron oraz kod 404. Na szerokości 390 px działa otwieranie i zamykanie menu, brak poziomego przepełnienia i błędnych załadowanych obrazów.
+- Ustawienia poczty i DNS pozostały bez zmian. Dostarczenie wiadomości FormSubmit nadal wymaga rzeczywistego testu i ewentualnej aktywacji przez właścicielki; nie wysyłano testowych wiadomości bez akceptacji użytkownika.
