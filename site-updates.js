@@ -11,25 +11,28 @@
     if (data.get('_honey')) return;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
-    data.set('_subject', `Zapytanie ze strony Artefekt — ${data.get('name')}`);
     form.dataset.sending = 'true';
     form.setAttribute('aria-busy', 'true');
     submit.disabled = true;
     status.textContent = 'Wysyłamy wiadomość…';
     status.classList.remove('is-error');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/studio@artefekt.pl', {
+      const response = await fetch('https://artefekt.pl/contact-submit.php', {
         method: 'POST',
         body: data,
         headers: { Accept: 'application/json' },
         signal: controller.signal
       });
       const result = await response.json();
-      if (!response.ok || !(result.success === true || result.success === 'true')) throw new Error('Submission rejected');
-      status.textContent = 'Dziękujemy, wiadomość została przyjęta do wysyłki. Odpowiadamy w ciągu 2 dni roboczych.';
+      if (!response.ok || result.success !== true) {
+        const error = new Error('Submission rejected');
+        if ([413, 422, 429].includes(response.status)) error.formMessage = result.message;
+        throw error;
+      }
+      status.textContent = result.message;
       form.reset();
-    } catch {
-      status.textContent = 'Nie udało się potwierdzić wysłania wiadomości. Twoje dane pozostały w formularzu. Spróbuj ponownie albo napisz na studio@artefekt.pl lub zadzwoń: 693 294 393.';
+    } catch (error) {
+      status.textContent = error.formMessage || 'Nie udało się potwierdzić wysłania wiadomości. Twoje dane pozostały w formularzu. Spróbuj ponownie albo napisz na studio@artefekt.pl lub zadzwoń: 693 294 393.';
       status.classList.add('is-error');
     } finally {
       clearTimeout(timer);
